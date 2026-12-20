@@ -1,0 +1,24 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install RCM
+        run: |
+          curl -fsSL -o /tmp/RCM.tar.gz https://github.com/REX-ME/REX-ME-CMake-Helpers/releases/download/v1.3.0/RCM-linux.tar.gz
+          tar -xzf /tmp/RCM.tar.gz -C /tmp
+          chmod +x /tmp/RCM_All_Setup.sh
+          /tmp/RCM_All_Setup.sh --silent
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -D_LIBREGEX_BUILD_TESTING=ON
+      - name: Build
+        run: cmake --build build
+      - name: Test
+        run: ctest --test-dir build --output-on-failure -j "$(nproc)"
