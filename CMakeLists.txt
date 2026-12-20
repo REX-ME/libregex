@@ -20,7 +20,11 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-rcmGetCompilerOptions(libRegexFlags OPTIONS WARN_STRICT UTF8 HIDE_SYMBOLS)
+if(NOT WIN32)
+    set(pic PIC)
+endif()
+
+rcmGetCompilerOptions(libRegexFlags OPTIONS WARN_STRICT ${PIC} UTF8 HIDE_SYMBOLS)
 
 if(WIN32)
     rcmConfigureProfile(regexProf

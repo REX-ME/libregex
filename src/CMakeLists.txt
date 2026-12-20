@@ -4,7 +4,7 @@ rcmConfigureObject(regexObj
     ALIAS regex::object
     SOURCES ${regexSources}
     PROFILE regexProf
-    INCLUDE "${CMAKE_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}"
+    INCLUDE "${PROJECT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}"
     DEFINE _RCM_STATIC_
 )
 
@@ -13,7 +13,7 @@ rcmAddLibrary(regexStatic
     DEFINE_LINKAGE
     ALIAS regex::static
     SOURCES $<TARGET_OBJECTS:regexObj>
-    PUBLIC_INCLUDE "${CMAKE_SOURCE_DIR}/include"
+    PUBLIC_INCLUDE "${PROJECT_SOURCE_DIR}/include"
 )
 
 rcmAddLibrary(regexShared
@@ -23,7 +23,7 @@ rcmAddLibrary(regexShared
     SOURCES ${regexSources}
     PROFILE regexProf
     INCLUDE "${CMAKE_CURRENT_SOURCE_DIR}"
-    PUBLIC_INCLUDE "${CMAKE_SOURCE_DIR}/include"
+    PUBLIC_INCLUDE "${PROJECT_SOURCE_DIR}/include"
     DEFINE REGEX_EXPORTS
 )
 
