@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.31)
 project(libRegex VERSION 1.0.0 LANGUAGES C)
 
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     set(outDir "${CMAKE_CURRENT_SOURCE_DIR}/build")
     set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${outDir}")
@@ -20,11 +22,7 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-if(NOT WIN32)
-    set(pic PIC)
-endif()
-
-rcmGetCompilerOptions(libRegexFlags OPTIONS WARN_STRICT ${PIC} UTF8 HIDE_SYMBOLS)
+rcmGetCompilerOptions(libRegexFlags OPTIONS WARN_STRICT UTF8 HIDE_SYMBOLS)
 
 if(WIN32)
     rcmConfigureProfile(regexProf
